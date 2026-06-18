@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="./css/generalStyle.css">
+    <link rel="stylesheet" href="./css/settingsStyle.css">
+    <link rel="icon" type="image/png" href="./media/images/favicons/settings_favicon.png">
+    <script src="./js/theme.js"></script>
+  <script src="./js/audio.js" defer></script>
+</head>
+<body>
+
+
+        <!-- Main Screen -->
+    <div class="settings-screen">
+
+        <!-- Title -->
+        <h1 class="title">Settings</h1>
+
+        <!-- Settings Card -->
+        <section class="card" id="settings-card">
+
+            <!-- Sound Section -->
+            <div class="settings-group-sound">
+
+                <div class="icon">
+                    <img src="./media/images/speech.png" alt="Volume">
+                </div>
+
+                <div class="setting-row">
+                    <label for="volume">Master Volume:</label>
+                    <div class="slider-container">
+                        <input type="range" id="volume" name="volume" min="0" max="100" value="100">
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label for="music">Music:</label>
+                    <div class="slider-container">
+                        <input type="range" id="music" name="music" min="0" max="100" value="100">
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label for="sfx">SFX:</label>
+                    <div class="slider-container">
+                        <input type="range" id="sfx" name="sfx" min="0" max="100" value="100">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Brightness Section -->
+            <div class="settings-group-brightness">
+
+                <div class="icon">
+                    <img src="./media/images/brightness.png" alt="Brightness">
+                </div>
+
+                <div class="setting-row">
+                    <label for="brightness">Brightness:</label>
+                    <div class="slider-container">
+                        <input type="range" id="brightness" name="brightness" min="0" max="100" value="100">
+                    </div>
+                </div>
+
+                <div class="setting-row night-mode-row">
+                    <label for="nightmode">Night Mode:</label>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="nightmode" name="nightmode">
+                        <span class="checkbox-label"></span>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Sign Out Button -->
+      <a href="./sql/logout.php" class="signout-button">
+        Sign Out
+      </a>
+
+        </section>
+
+    </div>
+
+
+    <nav class="bottomNav">
+      <a href="./home.html">
+        <div class="bottomNavButton"><img src="./media/images/home.png" alt="Home"></div>
+      </a>
+
+      <a href="./settings.html">
+        <div class="bottomNavButton"><img src="./media/images/settings.png" alt="Settings"></div>
+      </a>
+
+      <a href="./progress.html">
+        <div class="bottomNavButton"><img src="./media/images/progress.png" alt="Progress"></div>
+      </a>
+
+      <a href="./profile.php">
+        <div class="bottomNavButton"><img src="./media/images/profile.png" alt="Profile"></div>
+      </a>
+
+      <a href="./streak.html">
+        <div class="bottomNavButton"><img src="./media/images/fire.gif" alt="Streak"></div>
+      </a>
+    </nav>
+
+    <script src="./js/settings.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,224 @@
+:root {
+    --background-color: #a581e8;
+}
+
+/* Light Mode Colors */
+:root[data-theme="light"],
+:root:not([data-theme]) {
+    --bg-body: #a581e8;
+    --bg-card: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --accent-purple: #7e52cf;
+    --nav-bg: #ffffff;
+}
+
+/* Dark Mode Colors */
+:root[data-theme="dark"] {
+    --bg-body: #5a3a8f;
+    --bg-card: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --accent-purple: #6b4fa1;
+    --nav-bg: #1a1a1a;
+}
+
+/* Positionierung & media von KI unterstützt */
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    overflow-x: hidden;  /* Prevent horizontal scroll */
+    overflow-y: hidden;  /* Prevent vertical scroll */
+    margin: 0;
+    padding: 0;
+    height: 100vh;  /* Ensure body takes full viewport height */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@font-face {
+    font-family: bubbles;
+    src: url(../media/fonts/Super\ Popstar.ttf);
+}
+
+.title {
+    font-family: bubbles;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 50px;
+    font-size: 50px;
+    transition: color 0.3s ease;
+}
+
+.back-button {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+.homeButton img {
+    position: relative;
+    top: 20px;
+    left: 20px;
+    width: 60px;
+    height: 60px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    margin: 20px 25vw;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card div {
+    text-align: center;
+}
+
+.mainCard {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    margin: 10px auto;  /* Reduced margin */
+    max-width: calc(100% - 20px);  /* Leave some margin on sides */
+    padding: 10px;
+    border-radius: 5px;
+    height: calc(100vh - 120px);  /* Fit within viewport minus bottom nav */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;  /* Prevent overflow within card */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bottomNav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--nav-bg);
+    color: var(--text-primary);
+    border-radius: 5px;
+    margin: 5px 10px;  /* Reduced margin */
+    padding: 5px;  /* Reduced padding */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-top: 1px solid var(--text-secondary);
+}
+
+.bottomNavButton {
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bottomNavButton:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.bottomNav img {
+    padding: 10px;
+    width: 50px;
+    height: 50px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .mainCard {
+        height: calc(100vh - 100px);
+        margin: 5px auto;
+        max-width: calc(100% - 10px);
+    }
+
+    .character img {
+        width: 20%;
+        max-height: 120px;
+    }
+
+    .card {
+        gap: 20px;
+        min-height: auto;  /* Let it size naturally on mobile */
+        padding: 20px;
+        margin: 20px 5vw;
+    }
+}
+
+/* Animations and Transitions */
+
+.card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.mainCard {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.homeButton img {
+    transition: transform 0.3s ease;
+}
+
+.homeButton img:hover {
+    transform: scale(1.1);
+}
+
+button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+input[type="submit"] {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    transform: scale(1.05);
+}
+
+.language-img {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.language-img:hover {
+    transform: scale(1.05);
+}
+
+.language-title {
+    font-family: bubbles, sans-serif;
+    color: var(--accent-purple);
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease;
+}
